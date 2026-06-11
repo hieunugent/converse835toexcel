@@ -432,9 +432,8 @@ class App(tk.Tk):
         tk.Label(header, text="835 EDI To Excel Converter",
                  font=('Arial', 18, 'bold'), bg=BLUE_DARK, fg=WHITE).pack(side='left', padx=20, pady=15)
         tk.Label(header, text="Medical Remittance Advice",
-                 font=('Arial', 9), bg=BLUE_DARK, fg='#9DC3E6').pack(pady=15,anchor='w')
-        tk.Label(header, text="© 2026 Hieu Nguyen. All rights reserved.",
-                 font=('Arial', 9), bg=BLUE_DARK, fg="#92B2D0").pack(anchor='w')
+                 font=('Arial', 9), bg=BLUE_DARK, fg='#9DC3E6').pack(padx=5, pady=15)
+        
         # Body
         body = tk.Frame(self, bg=GRAY, padx=30, pady=20)
         body.pack(fill='both', expand=True)
@@ -464,7 +463,7 @@ class App(tk.Tk):
 
         self.output_var = tk.StringVar()
         out_entry = tk.Entry(out_row, textvariable=self.output_var,
-                             font=('Arial', 10), relief='solid', bd=1, fg="#CFC8C8")
+                             font=('Arial', 10), relief='solid', bd=1, fg="#181414")
         out_entry.pack(side='left', fill='x', expand=True, ipady=6, padx=(0, 8))
 
         tk.Button(out_row, text="Browse...", command=self._browse_output,
@@ -486,9 +485,9 @@ class App(tk.Tk):
         self.convert_btn = tk.Button(body, text="  Convert to Excel  ",
                                      command=self._start_convert,
                                      font=('Arial', 13, 'bold'),
-                                     bg=BLUE_DARK, fg=BLUE_DARK, relief='flat',
+                                     bg=BLUE_DARK, fg=WHITE, relief='flat',
                                      padx=20, pady=10, cursor='hand2',
-                                     activebackground=BLUE_MID, activeforeground=WHITE)
+                                     activebackground=BLUE_DARK, activeforeground=WHITE)
         self.convert_btn.pack()
 
         # Open output button (hidden until conversion done)
@@ -498,7 +497,8 @@ class App(tk.Tk):
                                   bg=GREEN, fg=BLUE_DARK, relief='flat',
                                   padx=20, pady=8, cursor='hand2')
         self._output_path = None
-
+        tk.Label(body, text="© 2026 Henry Hieu Nguyen. All rights reserved.",
+                 font=('Arial', 7), bg=GRAY, fg="#03101D").pack(anchor='w')
     def _browse_input(self):
         path = filedialog.askopenfilename(
             title="Select 835 EDI File",
