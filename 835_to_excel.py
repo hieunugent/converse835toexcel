@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-The purpose of this application is help to generate the excel or human readable format 
 835 EDI to Excel Converter - Desktop GUI
 Double-click to run. Select your .835 file and click Convert.
 Requires: pip install openpyxl  (tkinter is built into Python)
@@ -413,7 +412,7 @@ GRAY       = '#F0F4F8'
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
-        self.title("835 EDI to Excel Converter by Hieu Nguyen ")
+        self.title("835 EDI to Excel Converter")
         self.resizable(False, False)
         self.configure(bg=GRAY)
         self._center(520, 420)
@@ -430,11 +429,12 @@ class App(tk.Tk):
         header = tk.Frame(self, bg=BLUE_DARK, height=70)
         header.pack(fill='x')
         header.pack_propagate(False)
-        tk.Label(header, text="835 EDI  ->  Excel Converter",
+        tk.Label(header, text="835 EDI To Excel Converter",
                  font=('Arial', 18, 'bold'), bg=BLUE_DARK, fg=WHITE).pack(side='left', padx=20, pady=15)
         tk.Label(header, text="Medical Remittance Advice",
-                 font=('Arial', 9), bg=BLUE_DARK, fg='#9DC3E6').pack(side='left', pady=20)
-
+                 font=('Arial', 9), bg=BLUE_DARK, fg='#9DC3E6').pack(pady=15,anchor='w')
+        tk.Label(header, text="© 2026 Hieu Nguyen. All rights reserved.",
+                 font=('Arial', 9), bg=BLUE_DARK, fg="#92B2D0").pack(anchor='w')
         # Body
         body = tk.Frame(self, bg=GRAY, padx=30, pady=20)
         body.pack(fill='both', expand=True)
@@ -452,7 +452,7 @@ class App(tk.Tk):
         input_entry.pack(side='left', fill='x', expand=True, ipady=6, padx=(0, 8))
 
         tk.Button(input_row, text="Browse...", command=self._browse_input,
-                  font=('Arial', 10), bg=BLUE_MID, fg=WHITE, relief='flat',
+                  font=('Arial', 10), bg=WHITE, fg=BLUE_DARK, relief='flat',
                   padx=12, cursor='hand2').pack(side='left', ipady=6)
 
         # Output file
@@ -464,15 +464,15 @@ class App(tk.Tk):
 
         self.output_var = tk.StringVar()
         out_entry = tk.Entry(out_row, textvariable=self.output_var,
-                             font=('Arial', 10), relief='solid', bd=1, fg='#666666')
+                             font=('Arial', 10), relief='solid', bd=1, fg="#CFC8C8")
         out_entry.pack(side='left', fill='x', expand=True, ipady=6, padx=(0, 8))
 
         tk.Button(out_row, text="Browse...", command=self._browse_output,
-                  font=('Arial', 10), bg=BLUE_MID, fg=WHITE, relief='flat',
+                  font=('Arial', 10), bg=WHITE, fg=BLUE_DARK, relief='flat',
                   padx=12, cursor='hand2').pack(side='left', ipady=6)
 
         # Progress bar
-        self.progress = ttk.Progressbar(body, mode='indeterminate', length=460)
+        self.progress = ttk.Progressbar(body, mode='determinate', length=460 , maximum=100) 
         self.progress.pack(fill='x', pady=(0, 10))
 
         # Status label
@@ -486,7 +486,7 @@ class App(tk.Tk):
         self.convert_btn = tk.Button(body, text="  Convert to Excel  ",
                                      command=self._start_convert,
                                      font=('Arial', 13, 'bold'),
-                                     bg=BLUE_DARK, fg=WHITE, relief='flat',
+                                     bg=BLUE_DARK, fg=BLUE_DARK, relief='flat',
                                      padx=20, pady=10, cursor='hand2',
                                      activebackground=BLUE_MID, activeforeground=WHITE)
         self.convert_btn.pack()
@@ -495,7 +495,7 @@ class App(tk.Tk):
         self.open_btn = tk.Button(body, text="  Open Excel File  ",
                                   command=self._open_output,
                                   font=('Arial', 11),
-                                  bg=GREEN, fg=WHITE, relief='flat',
+                                  bg=GREEN, fg=BLUE_DARK, relief='flat',
                                   padx=20, pady=8, cursor='hand2')
         self._output_path = None
 
